@@ -1,3 +1,4 @@
+
 import db from "@repo/db/client";
 import CredentialsProvider from "next-auth/providers/credentials"
 import bcrypt from "bcrypt";
@@ -39,7 +40,15 @@ export const authOptions = {
                         password: hashedPassword
                     }
                 });
-            
+
+                await db.balance.create({
+                    data: {
+                        userId: user.id,
+                        amount: 0,
+                        locked: 0
+                    }
+                });
+                
                 return {
                     id: user.id.toString(),
                     name: user.name,
